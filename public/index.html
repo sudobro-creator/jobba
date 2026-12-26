@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jobba: find jobs from across the web</title>
+<meta name="description" content="Jobba searches several job sites at once and shows you the title, location, work mode and when each job was posted.">
+<meta name="theme-color" content="#ffc31f">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/danfo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="/">Jobba</a>
+    <h1>One search. Many job sites.</h1>
+    <form id="form" role="search">
+      <div class="fields">
+        <label>Job title or skill
+          <input name="q" maxlength="80" placeholder="Accountant" autocomplete="off">
+        </label>
+        <label>Location
+          <input name="location" maxlength="80" placeholder="Lagos, Nigeria" autocomplete="off">
+        </label>
+        <label>Posted
+          <select name="days">
+            <option value="">Any time</option>
+            <option value="1">Last 24 hours</option>
+            <option value="3">Last 3 days</option>
+            <option value="7">Last 7 days</option>
+            <option value="30">Last 30 days</option>
+          </select>
+        </label>
+        <button type="submit">Find jobs</button>
+      </div>
+      <fieldset>
+        <legend>Work mode</legend>
+        <label><input type="checkbox" name="mode" value="remote"><span>Remote</span></label>
+        <label><input type="checkbox" name="mode" value="onsite"><span>Not remote</span></label>
+        <label><input type="checkbox" name="mode" value="full-time"><span>Full-time</span></label>
+        <label><input type="checkbox" name="mode" value="part-time"><span>Part-time</span></label>
+        <label><input type="checkbox" name="mode" value="contract"><span>Contract</span></label>
+        <label><input type="checkbox" name="mode" value="internship"><span>Internship</span></label>
+      </fieldset>
+    </form>
+  </div>
+</header>
+
+<main class="wrap">
+  <ul id="sources" aria-label="Where Jobba is looking"></ul>
+  <div class="bar">
+    <h2 id="count" aria-live="polite">Finding the latest jobs</h2>
+    <div class="tools">
+      <label class="watch"><input type="checkbox" id="watch"> Search again every hour while this page is open</label>
+      <button type="button" id="download" hidden>Download list</button>
+    </div>
+  </div>
+  <div class="cols" aria-hidden="true"><span>Job</span><span>Location</span><span>Work mode</span><span>Posted</span></div>
+  <ol id="jobs"></ol>
+  <p id="empty" hidden></p>
+  <button type="button" id="more" hidden>Show more jobs</button>
+  <noscript>Jobba needs JavaScript turned on to search for jobs.</noscript>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Listings come from <a href="https://himalayas.app" rel="noopener">Himalayas</a>, <a href="https://jobicy.com" rel="noopener">Jobicy</a>, <a href="https://www.arbeitnow.com" rel="noopener">Arbeitnow</a> and, when connected, Google for Jobs. Himalayas dates show when a listing was last updated.</p>
+    <p>Jobba doesn't post these jobs or check the employers. Never pay money to apply for a job.</p>
+  </div>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>
